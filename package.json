@@ -1,7 +1,7 @@
 {
   "name": "opentoolviewer",
   "productName": "OpenToolViewer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A fast, private, open source viewer for pictures and videos on the web, Windows, macOS and Linux.",
   "license": "MIT",
   "author": "OpenToolViewer contributors",

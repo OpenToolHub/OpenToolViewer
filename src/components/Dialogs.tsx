@@ -125,6 +125,9 @@ export function AboutDialog({ onClose, onCheck }: { onClose(): void; onCheck?():
           <a className="btn ghost" href="https://github.com/OpenToolHub/OpenToolViewer" target="_blank" rel="noreferrer">
             GitHub
           </a>
+          <a className="btn ghost" href="https://github.com/OpenToolHub/OpenToolViewer/issues" target="_blank" rel="noreferrer">
+            Report a problem
+          </a>
           {onCheck && (
             <button className="btn ghost" onClick={onCheck}>
               Check for updates

@@ -198,6 +198,14 @@ e2e/                  end-to-end tests (Playwright)
 - **Camera details**: [exifr](https://github.com/MikeKovarik/exifr).
 - **Desktop**: Electron and electron-builder. Local files are streamed to the page through a private `media://` scheme with range requests, so a 4 GB video opens instantly and seeks smoothly. Only files and folders you opened can be read.
 
+## How changes are made
+
+- Work happens on a version branch (for example `v0.1.1`) in a personal fork, [bhavkushwaha/OpenToolViewer](https://github.com/bhavkushwaha/OpenToolViewer).
+- A pull request goes from that branch into `main` of [OpenToolHub/OpenToolViewer](https://github.com/OpenToolHub/OpenToolViewer).
+- CI builds the app and runs the tests on every pull request.
+- After the merge, a version tag pushed to OpenToolHub builds the release, and installed apps update themselves.
+- Found a problem? [Open an issue](https://github.com/OpenToolHub/OpenToolViewer/issues), or use **Report a problem** in the About dialog.
+
 ## Third-party licences
 
 OpenToolViewer itself is MIT licensed. It ships these components under their own licences:
