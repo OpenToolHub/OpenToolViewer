@@ -20,6 +20,7 @@ jobs:
   # Which platforms this tag builds: Windows always, macOS and Linux only
   # for major versions.
   plan:
+    if: github.repository_owner == 'OpenToolHub'
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.p.outputs.matrix }}

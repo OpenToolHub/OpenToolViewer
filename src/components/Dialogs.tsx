@@ -122,7 +122,7 @@ export function AboutDialog({ onClose, onCheck }: { onClose(): void; onCheck?():
           A fast, private viewer for pictures, videos and music. Free and open source (MIT). Your files never leave your device.
         </p>
         <div className="dlg-actions">
-          <a className="btn ghost" href="https://github.com/bhavkushwaha/OpenToolViewer" target="_blank" rel="noreferrer">
+          <a className="btn ghost" href="https://github.com/OpenToolHub/OpenToolViewer" target="_blank" rel="noreferrer">
             GitHub
           </a>
           {onCheck && (

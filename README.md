@@ -14,7 +14,7 @@
 </p>
 
 OpenToolViewer is part of the **OpenTools** family, next to
-[OpenToolPDF](https://github.com/bhavkushwaha/OpenToolPDF): open source
+[OpenToolPDF](https://github.com/OpenToolHub/OpenToolPDF): open source
 replacements for the tools people use every day. Everything runs on your
 device. Files are never uploaded anywhere.
 
@@ -62,7 +62,7 @@ Camera raw files show the full size picture the camera stores inside them. HEVC
 
 | Platform | How |
 | --- | --- |
-| Windows | Download `OpenToolViewer-Setup-<version>.exe` from [Releases](https://github.com/bhavkushwaha/OpenToolViewer/releases) and run it. It installs for you only, without an admin prompt, and updates itself. |
+| Windows | Download `OpenToolViewer-Setup-<version>.exe` from [Releases](https://github.com/OpenToolHub/OpenToolViewer/releases) and run it. It installs for you only, without an admin prompt, and updates itself. |
 | macOS and Linux | With major versions (1.0.0, 2.0.0...): a `.dmg` for Apple silicon and Intel, an AppImage and a `.deb`. |
 | Web | Host the `dist/` build on any static server. It can be installed as an app from the browser and works offline. |
 

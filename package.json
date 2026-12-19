@@ -556,7 +556,7 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "bhavkushwaha",
+        "owner": "OpenToolHub",
         "repo": "OpenToolViewer",
         "releaseType": "release",
         "vPrefixedTagName": false
@@ -673,6 +673,6 @@
     "vite": "^8.4.4",
     "wait-on": "^9.5.1"
   },
-  "homepage": "https://github.com/bhavkushwaha/OpenToolViewer",
+  "homepage": "https://github.com/OpenToolHub/OpenToolViewer",
   "desktopName": "opentoolviewer.desktop"
 }
