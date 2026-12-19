@@ -1,0 +1,14 @@
+{
+  "image": ["jpg", "jpeg", "jpe", "jfif", "pjpeg", "pjp", "png", "apng", "gif", "webp", "avif", "bmp", "dib", "ico", "cur", "svg"],
+  "imageDecoded": {
+    "heic": ["heic", "heif", "hif"],
+    "tiff": ["tif", "tiff"],
+    "psd": ["psd", "psb"],
+    "tga": ["tga", "icb", "vda", "vst"],
+    "pnm": ["pbm", "pgm", "ppm", "pnm", "pam"],
+    "raw": ["dng", "cr2", "cr3", "crw", "nef", "nrw", "arw", "srf", "sr2", "orf", "rw2", "raf", "pef", "srw", "x3f", "3fr", "erf", "kdc", "mos", "mrw", "iiq", "rwl"]
+  },
+  "video": ["mp4", "m4v", "webm", "mkv", "mov", "ogv", "avi", "wmv", "asf", "flv", "f4v", "mpg", "mpeg", "mpe", "m2v", "m1v", "ts", "mts", "m2ts", "vob", "3gp", "3g2", "divx", "xvid", "rm", "rmvb", "dv", "mxf", "ogm", "hevc", "264", "265"],
+  "audio": ["mp3", "m4a", "aac", "wav", "flac", "ogg", "oga", "opus", "weba", "wma", "aiff", "aif", "amr", "ac3", "mka", "alac", "ape"],
+  "subtitle": ["srt", "vtt"]
+}

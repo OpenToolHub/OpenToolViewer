@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      # End-to-end tests: open pictures and videos in many formats, gallery, editing.
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+
+  # macOS and Linux apps are only released with major versions (1.0.0,
+  # 2.0.0, ...), so only check they package when package.json has one.
+  version:
+    runs-on: ubuntu-latest
+    outputs:
+      major: ${{ steps.v.outputs.major }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: v
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [[ "$VERSION" =~ ^[0-9]+\.0\.0$ ]]; then echo "major=true" >> "$GITHUB_OUTPUT"; else echo "major=false" >> "$GITHUB_OUTPUT"; fi
+          echo "package.json version $VERSION"
+
+  # Check the macOS and Linux apps still package. The files are kept for a
+  # week under the run's Artifacts, so a pull request can be tried before release.
+  package:
+    needs: version
+    if: needs.version.outputs.major == 'true'
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            script: dist:mac
+            files: release/*/*.dmg
+          - os: ubuntu-latest
+            script: dist:linux
+            files: |
+              release/*/*.AppImage
+              release/*/*.deb
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run ${{ matrix.script }}
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}-packages
+          path: ${{ matrix.files }}
+          retention-days: 7

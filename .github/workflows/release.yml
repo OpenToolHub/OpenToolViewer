@@ -1,0 +1,105 @@
+# Builds OpenToolViewer and publishes one GitHub Release with every file.
+# Every version gets the Windows installer. Major versions (1.0.0, 2.0.0,
+# ...) also get the macOS and Linux apps. Installed copies read the releases
+# to update: Windows and the Linux AppImage update themselves, macOS and the
+# .deb offer a download link, and macOS and Linux only look at releases that
+# have their own files.
+#
+# To release: merge the version PR into main, then push a tag with the
+# version number from package.json, e.g. `git tag 1.0.0 && git push origin 1.0.0`.
+name: Release
+
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: write
+
+jobs:
+  # Which platforms this tag builds: Windows always, macOS and Linux only
+  # for major versions.
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+    steps:
+      - id: p
+        run: |
+          WIN='{"os":"windows-latest","script":"dist"}'
+          MAC='{"os":"macos-latest","script":"dist:mac"}'
+          LINUX='{"os":"ubuntu-latest","script":"dist:linux"}'
+          if [[ "${GITHUB_REF_NAME}" =~ ^[0-9]+\.0\.0$ ]]; then
+            echo "matrix={\"include\":[$WIN,$MAC,$LINUX]}" >> "$GITHUB_OUTPUT"
+          else
+            echo "matrix={\"include\":[$WIN]}" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: plan
+    strategy:
+      fail-fast: true
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check the tag matches package.json
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          if [ "$VERSION" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match package.json version $VERSION"; exit 1
+          fi
+
+      - run: npm ci
+
+      - name: Build the installers
+        run: npm run ${{ matrix.script }}
+        env:
+          # No Apple certificate: the Mac app gets an ad-hoc signature instead.
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+
+      # Each system only produces its own files; the other patterns match nothing.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: |
+            release/*/OpenToolViewer-Setup-*.exe
+            release/*/OpenToolViewer-Setup-*.exe.blockmap
+            release/*/latest.yml
+            release/*/OpenToolViewer-*-mac-*.dmg
+            release/*/OpenToolViewer-*-linux-*.AppImage
+            release/*/OpenToolViewer-*-linux-*.deb
+            release/*/latest-linux.yml
+          if-no-files-found: error
+
+  # Create the release in one step with every file attached. Letting
+  # electron-builder upload files itself can create duplicate releases for
+  # the same tag, which breaks automatic updates.
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: assets
+          merge-multiple: true
+
+      - name: Publish the GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Artifacts keep their release/<version>/ folder, so upload every
+          # file found under assets rather than the top-level entries.
+          find assets -type f -print
+          gh release create "${GITHUB_REF_NAME}" $(find assets -type f) \
+            --title "OpenToolViewer ${GITHUB_REF_NAME}" \
+            --generate-notes

@@ -1,0 +1,678 @@
+{
+  "name": "opentoolviewer",
+  "productName": "OpenToolViewer",
+  "version": "0.1.0",
+  "description": "A fast, private, open source viewer for pictures and videos on the web, Windows, macOS and Linux.",
+  "license": "MIT",
+  "author": "OpenToolViewer contributors",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "postinstall": "node scripts/copy-assets.mjs",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "icons": "node scripts/make-icons.mjs",
+    "desktop": "npm run build && electron .",
+    "desktop:dev": "concurrently -k \"vite --port 5173 --strictPort\" \"wait-on tcp:5173 && cross-env VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "dist": "npm run build && electron-builder --win --publish never",
+    "test": "playwright test",
+    "dist:mac": "npm run build && electron-builder --mac --publish never",
+    "dist:linux": "npm run build && electron-builder --linux --publish never"
+  },
+  "build": {
+    "appId": "org.opentools.opentoolviewer",
+    "productName": "OpenToolViewer",
+    "copyright": "Copyright (c) 2026 OpenToolViewer contributors",
+    "directories": {
+      "output": "release/${version}"
+    },
+    "files": [
+      "dist/**",
+      "!**/*.map",
+      "electron/**",
+      "formats.json",
+      "package.json"
+    ],
+    "fileAssociations": [
+      {
+        "ext": "jpg",
+        "name": "JPG Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "jpeg",
+        "name": "JPEG Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "jpe",
+        "name": "JPE Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "jfif",
+        "name": "JFIF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "pjpeg",
+        "name": "PJPEG Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "pjp",
+        "name": "PJP Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "png",
+        "name": "PNG Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "apng",
+        "name": "APNG Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "gif",
+        "name": "GIF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "webp",
+        "name": "WEBP Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "avif",
+        "name": "AVIF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "bmp",
+        "name": "BMP Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "dib",
+        "name": "DIB Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "ico",
+        "name": "ICO Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "cur",
+        "name": "CUR Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "svg",
+        "name": "SVG Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "heic",
+        "name": "HEIC Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "heif",
+        "name": "HEIF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "hif",
+        "name": "HIF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "tif",
+        "name": "TIF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "tiff",
+        "name": "TIFF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "psd",
+        "name": "PSD Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "psb",
+        "name": "PSB Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "tga",
+        "name": "TGA Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "icb",
+        "name": "ICB Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "vda",
+        "name": "VDA Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "vst",
+        "name": "VST Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "pbm",
+        "name": "PBM Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "pgm",
+        "name": "PGM Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "ppm",
+        "name": "PPM Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "pnm",
+        "name": "PNM Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "pam",
+        "name": "PAM Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "dng",
+        "name": "DNG Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "cr2",
+        "name": "CR2 Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "cr3",
+        "name": "CR3 Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "crw",
+        "name": "CRW Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "nef",
+        "name": "NEF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "nrw",
+        "name": "NRW Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "arw",
+        "name": "ARW Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "srf",
+        "name": "SRF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "sr2",
+        "name": "SR2 Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "orf",
+        "name": "ORF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "rw2",
+        "name": "RW2 Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "raf",
+        "name": "RAF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "pef",
+        "name": "PEF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "srw",
+        "name": "SRW Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "x3f",
+        "name": "X3F Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "3fr",
+        "name": "3FR Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "erf",
+        "name": "ERF Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "kdc",
+        "name": "KDC Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mos",
+        "name": "MOS Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mrw",
+        "name": "MRW Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "iiq",
+        "name": "IIQ Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "rwl",
+        "name": "RWL Picture",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mp4",
+        "name": "MP4 Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "m4v",
+        "name": "M4V Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "webm",
+        "name": "WEBM Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mkv",
+        "name": "MKV Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mov",
+        "name": "MOV Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "ogv",
+        "name": "OGV Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "avi",
+        "name": "AVI Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "wmv",
+        "name": "WMV Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "asf",
+        "name": "ASF Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "flv",
+        "name": "FLV Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "f4v",
+        "name": "F4V Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mpg",
+        "name": "MPG Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mpeg",
+        "name": "MPEG Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mpe",
+        "name": "MPE Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "m2v",
+        "name": "M2V Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "m1v",
+        "name": "M1V Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "ts",
+        "name": "TS Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mts",
+        "name": "MTS Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "m2ts",
+        "name": "M2TS Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "vob",
+        "name": "VOB Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "3gp",
+        "name": "3GP Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "3g2",
+        "name": "3G2 Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "divx",
+        "name": "DIVX Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "xvid",
+        "name": "XVID Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "rm",
+        "name": "RM Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "rmvb",
+        "name": "RMVB Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "dv",
+        "name": "DV Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mxf",
+        "name": "MXF Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "ogm",
+        "name": "OGM Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "hevc",
+        "name": "HEVC Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "264",
+        "name": "264 Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "265",
+        "name": "265 Video",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mp3",
+        "name": "MP3 Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "m4a",
+        "name": "M4A Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "aac",
+        "name": "AAC Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "wav",
+        "name": "WAV Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "flac",
+        "name": "FLAC Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "ogg",
+        "name": "OGG Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "oga",
+        "name": "OGA Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "opus",
+        "name": "OPUS Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "weba",
+        "name": "WEBA Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "wma",
+        "name": "WMA Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "aiff",
+        "name": "AIFF Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "aif",
+        "name": "AIF Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "amr",
+        "name": "AMR Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "ac3",
+        "name": "AC3 Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "mka",
+        "name": "MKA Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "alac",
+        "name": "ALAC Audio",
+        "role": "Viewer"
+      },
+      {
+        "ext": "ape",
+        "name": "APE Audio",
+        "role": "Viewer"
+      }
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "bhavkushwaha",
+        "repo": "OpenToolViewer",
+        "releaseType": "release",
+        "vPrefixedTagName": false
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon.png",
+      "artifactName": "OpenToolViewer-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OpenToolViewer"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon.png",
+      "category": "public.app-category.photography",
+      "artifactName": "OpenToolViewer-${version}-mac-${arch}.${ext}",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icon.png",
+      "category": "Graphics",
+      "artifactName": "OpenToolViewer-${version}-linux-${arch}.${ext}",
+      "executableName": "opentoolviewer",
+      "maintainer": "OpenToolViewer contributors <bhavkushwaha@gmail.com>",
+      "synopsis": "Fast, private picture and video viewer",
+      "description": "A fast, private and good looking viewer for pictures, videos and music in almost any format."
+    },
+    "electronLanguages": [
+      "en-US"
+    ],
+    "compression": "maximum",
+    "dmg": {
+      "title": "OpenToolViewer ${version}"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0",
+        "libgbm1",
+        "libasound2 | libasound2t64"
+      ]
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "devDependencies": {
+    "@ffmpeg/core": "^0.12.10",
+    "@ffmpeg/ffmpeg": "^0.12.15",
+    "@ffmpeg/util": "^0.12.2",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "ag-psd": "^34.2.8",
+    "concurrently": "^10.1.0",
+    "cross-env": "^10.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "exifr": "^7.1.3",
+    "heic-to": "^1.6.7",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "utif2": "^4.1.0",
+    "vite": "^8.4.4",
+    "wait-on": "^9.5.1"
+  },
+  "homepage": "https://github.com/bhavkushwaha/OpenToolViewer",
+  "desktopName": "opentoolviewer.desktop"
+}
